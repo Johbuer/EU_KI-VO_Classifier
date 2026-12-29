@@ -2,6 +2,8 @@
 Wiederverwendbare UI-Komponenten und Styling für den EU AI Act Classifier Wizard.
 """
 
+import re
+
 import streamlit as st
 from src.state import update_data, get_value
 
@@ -342,16 +344,56 @@ def risk_badge(category):
     )
 
 
-def info_box(text):
-    st.markdown(f'<div class="info-box">{text}</div>', unsafe_allow_html=True)
+_BOLD_PATTERN = re.compile(r"\*\*(.+?)\*\*")
+_HEADING_PATTERN = re.compile(r"^###\s+(.+)$", re.MULTILINE)
 
 
-def legal_text_box(text):
-    st.markdown(f'<div class="legal-text-box">{text}</div>', unsafe_allow_html=True)
+def _render_box_html(text: str) -> str:
+    """Convert a small Markdown subset to HTML for boxed UI text.
+
+    Existing HTML tags such as <b> are preserved. Markdown markers for
+    bold text, third-level headings and line breaks are converted so the
+    custom info and warning boxes render the same emphasis as normal
+    Streamlit Markdown.
+
+    Args:
+        text: Raw box content, possibly containing Markdown.
+
+    Returns:
+        HTML string suitable for insertion into a styled box.
+    """
+    if not text:
+        return ""
+
+    rendered = str(text).replace("\r\n", "\n")
+    rendered = _HEADING_PATTERN.sub(r"<h3>\1</h3>", rendered)
+    rendered = _BOLD_PATTERN.sub(r"<strong>\1</strong>", rendered)
+    rendered = rendered.replace("\n\n", "<br><br>").replace("\n", "<br>")
+    return rendered
 
 
-def warning_box(text):
-    st.markdown(f'<div class="warning-box">{text}</div>', unsafe_allow_html=True)
+def info_box(text: str) -> None:
+    """Render an informational box with basic Markdown support."""
+    st.markdown(
+        f'<div class="info-box">{_render_box_html(text)}</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def legal_text_box(text: str) -> None:
+    """Render a legal citation box."""
+    st.markdown(
+        f'<div class="legal-text-box">{_render_box_html(text)}</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def warning_box(text: str) -> None:
+    """Render a warning box with basic Markdown support."""
+    st.markdown(
+        f'<div class="warning-box">{_render_box_html(text)}</div>',
+        unsafe_allow_html=True,
+    )
 
 
 def step_header(title, subtitle="", step_num=None, total_steps=None):

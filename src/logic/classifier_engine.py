@@ -88,8 +88,8 @@ def eval_role_shift(data=None):
     if app.get("sourcing_system") == "extern" and hr.get("final_is_high_risk"):
         role["provider_by_art25"] = True
         role["provider_by_art25_reason"] = (
-            "Pflichtenuebergang nach Art. 25 Abs. 1 lit. c KI-VO: "
-            "Aenderung der Zweckbestimmung in einen Hochrisiko-Bereich."
+            "Pflichtenübergang nach Art. 25 Abs. 1 lit. c KI-VO: "
+            "Änderung der Zweckbestimmung in einen Hochrisiko-Bereich."
         )
 
     # Art. 3 Nr. 3 i.V.m. Nr. 11 KI-VO: Wer ein System für den Eigengebrauch entwickelt,

@@ -195,7 +195,7 @@ def generate_markdown(data=None):
     md.append(f"- **Emotionserkennung:** {'Ja' if transp.get('emotion_recognition') else 'Nein'}")
     md.append(f"- **Biometrische Kategorisierung:** {'Ja' if transp.get('biometric_categorization') else 'Nein'}")
     md.append(f"- **Erzeugung von Deepfakes:** {'Ja' if transp.get('deepfake') else 'Nein'}")
-    md.append(f"- **KI-generierte Texte oeffentliches Interesse:** {'Ja' if transp.get('public_interest_text') else 'Nein'}")
+    md.append(f"- **KI-generierte Texte öffentliches Interesse:** {'Ja' if transp.get('public_interest_text') else 'Nein'}")
     md.append(f"- **Transparenzpflichten anwendbar:** {'Ja' if transp.get('any_applies') else 'Nein'}")
     md.append("")
 

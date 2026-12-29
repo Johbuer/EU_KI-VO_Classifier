@@ -89,7 +89,7 @@ def render_step():
     elif risk_cat == "prohibited":
         warning_box(
             "### SYSTEM IN DER EU VERBOTEN\n\n"
-            "Es liegt ein verstoß gegen Art. 5 KI-VO vor. Das System darf in der EU NICHT in Verkehr gebracht, "
+            "Es liegt ein Verstoß gegen Art. 5 KI-VO vor. Das System darf in der EU NICHT in Verkehr gebracht, "
             "in Betrieb genommen oder betrieben werden. Bereits aktive Systeme müssen unverzüglich "
             "außer Betrieb genommen werden!"
         )
