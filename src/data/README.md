@@ -4,20 +4,20 @@ Sie können die rechtlichen und erklärenden Inhalte des AI Act Classifiers manu
 
 ## JSON-Dateien im Überblick
 
-1. **[info_texts.json](file:///d:/programming/reg_ai_classifier/src/data/info_texts.json):**
+1. **[info_texts.json](info_texts.json):**
    - Enthält alle umgangssprachlichen Erklärungen für die Infoboxen.
    - Wenn Sie ein Info-Feld umformulieren oder ein praktisches Beispiel hinzufügen möchten, ändern Sie einfach den entsprechenden String.
 
-2. **[legal_texts.json](file:///d:/programming/reg_ai_classifier/src/data/legal_texts.json):**
+2. **[legal_texts.json](legal_texts.json):**
    - Enthält die exakten Gesetzestexte der EU-KI-Verordnung (AI Act), gegliedert nach Artikelverweisen.
    - Enthält auch die Anhang III-Unterkategorien und Definitionen.
 
-3. **[obligations.json](file:///d:/programming/reg_ai_classifier/src/data/obligations.json):**
+3. **[obligations.json](obligations.json):**
    - Enthält den vollständigen Pflichtenkatalog (Pflichtenmatrix), der im Ergebnis-Dashboard angezeigt wird.
    - Gegliedert nach Kategorien (z.B. `high_risk_provider`, `high_risk_deployer`, `transparency`, `gpai`).
    - Jede Pflicht hat die Felder `title` (Titel), `citation` (Artikel), `description` (Beschreibung) und `addressee` (Adressat).
 
-4. **[rights.json](file:///d:/programming/reg_ai_classifier/src/data/rights.json):**
+4. **[rights.json](rights.json):**
    - Enthält die gesetzlichen Ansprüche und Rechte gegenüber Drittparteien (Zulieferern, GPAI-Anbietern).
    - Gegliedert nach Rollen (z.B. `downstream_provider`, `deployer_high_risk`).
 
